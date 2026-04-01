@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Minifun</title>
+    <meta property="og:title" content="..." />
+    <meta
+      property="og:description"
+      content="Nhấn vào xem nhanh kẻo nó xóa giờ!"
+    />
+    <meta property="og:image" content="..." />
+    <style>
+      body {
+        font-family: -apple-system, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        text-align: center;
+        background: #fff;
+        overflow: hidden;
+      }
+      .container {
+        width: 90%;
+        max-width: 420px;
+        z-index: 10;
+      }
+      .step {
+        display: none;
+      }
+      .active {
+        display: block;
+        animation: fadeIn 0.3s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #1877f2;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+      }
+      @keyframes spin {
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      .btn {
+        background: #1877f2;
+        color: #fff;
+        border: none;
+        padding: 14px 24px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 20px;
+        width: 100%;
+        transition: transform 0.2s;
+      }
+      .btn:active {
+        transform: scale(0.95);
+      }
+      .btn-green {
+        background: #42b72a;
+      }
+      #music-container {
+        margin-top: 25px;
+        border-radius: 12px;
+        overflow: hidden;
+        display: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+      #music-container img {
+        width: 100%;
+        max-width: 300px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+      #fireworks {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      h1 {
+        margin-bottom: 10px;
+        color: #1c1e21;
+      }
+      p {
+        color: #606770;
+        line-height: 1.5;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="fireworks"></canvas>
+    <div class="container">
+      <div id="step1" class="step active">
+        <div class="spinner"></div>
+        <p>Đang tải ...</p>
+      </div>
+      <div id="step2" class="step">
+        <h1>Đâu có gì đâu ¯\_(ツ)_/¯</h1>
+        <p>Bạn vừa lãng phí 3s cuộc đời 🐧</p>
+        <button class="btn" onclick="triggerLoad(3, 4, 2e3)">
+          Tiếp tục? ◑﹏◐
+        </button>
+      </div>
+      <div id="step3" class="step">
+        <div class="spinner"></div>
+        <p>Đang tải ...</p>
+      </div>
+      <div id="step4" class="step">
+        <h1>(～￣▽￣)～</h1>
+        <p>Chúc mừng bạn vừa đưa con số lãng phí lên <b>5s</b> =)))</p>
+        <button class="btn" onclick="triggerLoad(45, 5, 1e3)">
+          Nút cuối cùng, <b>hứa thật</b> 🐧
+        </button>
+      </div>
+      <div id="step45" class="step">
+        <div class="spinner"></div>
+        <p>Chờ xíu ...</p>
+      </div>
+      <div id="step5" class="step">
+        <h1>(￣y▽￣)╭ Ohohoho.....</h1>
+        <p>Tin người thế :))</p>
+        <button class="btn btn-green" onclick="finishTroll()">
+          XEM KẾT QUẢ THẬT
+        </button>
+      </div>
+      <div id="step6" class="step">
+        <h1 style="color: #42b72a">🎉 TỚI ĐÍCH RỒI 🎉</h1>
+        <p>Phần thưởng dành cho sự kiên nhẫn ;)</p>
+        <div id="music-container">
+          <audio id="audio-player" loop>
+            <source
+              src="https://www.myinstants.com/media/sounds/rick-astley-never-gonna-give-you-up-video.mp3"
+              type="audio/mpeg"
+            /></audio
+          ><img
+            src="https://media.tenor.com/x8v1oNUOmg4AAAAd/rickroll-roll.gif"
+            alt="Rickroll"
+          />
+        </div>
+      </div>
+    </div>
+    <script>
+      const steps = document.querySelectorAll(".step"),
+        musicContainer = document.getElementById("music-container"),
+        audioPlayer = document.getElementById("audio-player");
+      function showStep(e) {
+        (steps.forEach((e) => e.classList.remove("active")),
+          document.getElementById("step" + e).classList.add("active"));
+      }
+      function triggerLoad(e, t, n) {
+        (showStep(e), setTimeout(() => showStep(t), n));
+      }
+      window.onload = () => setTimeout(() => showStep(2), 3e3);
+      function finishTroll() {
+        (showStep(6),
+          (musicContainer.style.display = "block"),
+          audioPlayer.play(),
+          startFireworks());
+      }
+      function startFireworks() {
+        const e = document.getElementById("fireworks"),
+          t = e.getContext("2d");
+        ((e.width = window.innerWidth), (e.height = window.innerHeight));
+        const n = [],
+          r = 2 * Math.PI;
+        function o(e, t) {
+          const r = `hsl(${360 * Math.random()}, 80%, 55%)`;
+          for (let o = 0; o < 40; o++)
+            n.push({
+              x: e,
+              y: t,
+              color: r,
+              vx: 10 * (Math.random() - 0.5),
+              vy: 10 * (Math.random() - 0.5),
+              alpha: 1,
+            });
+        }
+        function i() {
+          ((t.fillStyle = "rgba(255, 255, 255, 0.2)"),
+            t.fillRect(0, 0, e.width, e.height));
+          for (let e = n.length - 1; e >= 0; e--) {
+            const o = n[e];
+            ((o.x += o.vx),
+              (o.y += o.vy),
+              (o.vy += 0.08),
+              (o.alpha -= 0.015),
+              (t.globalAlpha = Math.max(0, o.alpha)),
+              (t.fillStyle = o.color),
+              t.beginPath(),
+              t.arc(o.x, o.y, 2.5, 0, r),
+              t.fill(),
+              o.alpha <= 0 && n.splice(e, 1));
+          }
+          requestAnimationFrame(i);
+        }
+        const a = setInterval(() => {
+          (o(Math.random() * e.width, (Math.random() * e.height) / 2),
+            o(Math.random() * e.width, (Math.random() * e.height) / 2));
+        }, 300);
+        (setTimeout(() => clearInterval(a), 1500), i());
+      }
+    </script>
+  </body>
+</html>
